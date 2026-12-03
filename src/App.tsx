@@ -266,9 +266,30 @@ export function App() {
                   type="text"
                   value={hexInput}
                   onChange={(e) => {
-                    setHexInput(e.target.value);
-                    const norm = normalizeHex(e.target.value);
-                    if (norm) handlePrimaryChange(norm);
+                    const val = e.target.value;
+                    setHexInput(val);
+                    // Only apply live while typing when a full 6-digit hex is entered,
+                    // so 3-digit shorthand doesn't expand and block Backspace.
+                    if (/^#?[0-9a-fA-F]{6}$/.test(val.trim())) {
+                      const norm = normalizeHex(val);
+                      if (norm) {
+                        setPrimaryHex(norm);
+                        setPalette((prev) => rebuildPalette(norm, colorCount, direction, mode, prev));
+                      }
+                    }
+                  }}
+                  onBlur={() => {
+                    const norm = normalizeHex(hexInput);
+                    if (norm) {
+                      handlePrimaryChange(norm);
+                    } else {
+                      setHexInput(primaryHex);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      (e.currentTarget as HTMLInputElement).blur();
+                    }
                   }}
                   maxLength={7}
                   placeholder="#A2005D"
