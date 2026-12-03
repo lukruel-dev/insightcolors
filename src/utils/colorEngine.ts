@@ -180,6 +180,30 @@ export function generateRandomPrimaryHex(): string {
   return hsbToHex({ h, s, b });
 }
 
+/**
+ * Computes a single 10% impact color using the Golden Angle (137.5°).
+ * If the 60% base is achromatic (e.g. white/gray/black), falls back to the
+ * 30% secondary color's hue when available.
+ */
+export function suggestGoldenImpact(
+  primary60Hex: string,
+  secondary30Hex: string,
+  direction: WheelDirection
+): string {
+  const pHsb = hexToHsb(primary60Hex);
+  const sHsb = hexToHsb(secondary30Hex);
+  const anchor = pHsb.s >= 12 ? pHsb : sHsb.s >= 12 ? sHsb : pHsb;
+  const baseLum = getRelativeLuminance(primary60Hex);
+  const isBaseLight = baseLum > 0.42;
+
+  const goldenHue = ((anchor.h + direction * GOLDEN_ANGLE) % 360 + 360) % 360;
+  return hsbToHex({
+    h: goldenHue,
+    s: Math.max(76, anchor.s),
+    b: isBaseLight ? Math.min(90, Math.max(66, anchor.b)) : Math.max(86, anchor.b),
+  });
+}
+
 interface GenerateOptions {
   primaryHex: string;
   count: number;

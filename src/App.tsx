@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  ArrowLeftRight,
   Check,
   Code2,
   Copy,
   Dices,
   Lock,
   Palette,
+  Pipette,
   Sparkles,
   Unlock,
 } from 'lucide-react';
@@ -25,6 +27,7 @@ import {
   getBestTextColor,
   hexToHsb,
   normalizeHex,
+  suggestGoldenImpact,
 } from './utils/colorEngine';
 
 const ROLE_LABELS: Record<Role603010, string> = {
@@ -36,6 +39,7 @@ const ROLE_LABELS: Record<Role603010, string> = {
 const ROLE_ORDER: Role603010[] = ['60', '30', '10'];
 
 export function App() {
+  const [creationMode, setCreationMode] = useState<'golden' | 'manual'>('golden');
   const [primaryHex, setPrimaryHex] = useState('#A2005D');
   const [hexInput, setHexInput] = useState('#A2005D');
   const [colorCount, setColorCount] = useState(6);
@@ -84,10 +88,73 @@ export function App() {
       if (!norm) return;
       setPrimaryHex(norm);
       setHexInput(norm);
-      setPalette((prev) => rebuildPalette(norm, colorCount, direction, mode, prev));
+      if (creationMode === 'manual') {
+        setPalette((prev) =>
+          prev.map((c, idx) => (idx === 0 || c.role === '60' ? { ...c, hex: norm } : c))
+        );
+      } else {
+        setPalette((prev) => rebuildPalette(norm, colorCount, direction, mode, prev));
+      }
     },
-    [colorCount, direction, mode, rebuildPalette]
+    [colorCount, creationMode, direction, mode, rebuildPalette]
   );
+
+  const handleManualRoleColor = (role: Role603010, newHex: string) => {
+    const norm = normalizeHex(newHex);
+    if (!norm) return;
+    if (role === '60') {
+      setPrimaryHex(norm);
+      setHexInput(norm);
+    }
+    setPalette((prev) => {
+      let updatedFirst = false;
+      return prev.map((c) => {
+        if (!updatedFirst && c.role === role) {
+          updatedFirst = true;
+          return { ...c, hex: norm };
+        }
+        return c;
+      });
+    });
+  };
+
+  const handleSwatchHexChange = (id: string, newHex: string) => {
+    const norm = normalizeHex(newHex);
+    if (!norm) return;
+    setPalette((prev) =>
+      prev.map((c, idx) => {
+        if (c.id !== id) return c;
+        if (idx === 0) {
+          setPrimaryHex(norm);
+          setHexInput(norm);
+          return { ...c, hex: norm };
+        }
+        return { ...c, hex: norm, locked: creationMode === 'golden' ? true : c.locked };
+      })
+    );
+  };
+
+  const handleSwap6030 = () => {
+    const c60 = palette.find((c) => c.role === '60');
+    const c30 = palette.find((c) => c.role === '30');
+    if (!c60 || !c30) return;
+    setPrimaryHex(c30.hex);
+    setHexInput(c30.hex);
+    setPalette((prev) =>
+      prev.map((c) => {
+        if (c.id === c60.id) return { ...c, hex: c30.hex };
+        if (c.id === c30.id) return { ...c, hex: c60.hex };
+        return c;
+      })
+    );
+  };
+
+  const handleSuggestImpact = () => {
+    const c60 = palette.find((c) => c.role === '60')?.hex ?? primaryHex;
+    const c30 = palette.find((c) => c.role === '30')?.hex ?? '#FFFFFF';
+    const suggested = suggestGoldenImpact(c60, c30, direction);
+    handleManualRoleColor('10', suggested);
+  };
 
   const handleCountChange = (nextCount: number) => {
     const clamped = Math.max(3, Math.min(10, nextCount));
@@ -113,6 +180,7 @@ export function App() {
   }, [colorCount, direction, mode, rebuildPalette]);
 
   const handleApplyPreset = (preset: PalettePreset) => {
+    setCreationMode('golden');
     setPrimaryHex(preset.primaryHex);
     setHexInput(preset.primaryHex);
     setDirection(preset.direction);
@@ -247,127 +315,259 @@ export function App() {
           <div className="flex flex-col gap-5">
 
           {/* Primary Color + Count + Mode Controls */}
-          <section className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:grid-cols-2">
-            {/* Primary Color Picker */}
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
-                1. Cor Principal (Base 60%)
-              </label>
-              <div className="flex items-center gap-2.5">
-                <label className="relative h-11 w-14 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/20 shadow-inner">
-                  <input
-                    type="color"
-                    value={primaryHex}
-                    onChange={(e) => handlePrimaryChange(e.target.value)}
-                    className="absolute -inset-2 h-16 w-20 cursor-pointer border-0 bg-transparent"
-                  />
-                </label>
-                <input
-                  type="text"
-                  value={hexInput}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setHexInput(val);
-                    // Only apply live while typing when a full 6-digit hex is entered,
-                    // so 3-digit shorthand doesn't expand and block Backspace.
-                    if (/^#?[0-9a-fA-F]{6}$/.test(val.trim())) {
-                      const norm = normalizeHex(val);
-                      if (norm) {
-                        setPrimaryHex(norm);
-                        setPalette((prev) => rebuildPalette(norm, colorCount, direction, mode, prev));
-                      }
-                    }
-                  }}
-                  onBlur={() => {
-                    const norm = normalizeHex(hexInput);
-                    if (norm) {
-                      handlePrimaryChange(norm);
-                    } else {
-                      setHexInput(primaryHex);
-                    }
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      (e.currentTarget as HTMLInputElement).blur();
-                    }
-                  }}
-                  maxLength={7}
-                  placeholder="#A2005D"
-                  className="h-11 w-full rounded-xl border border-white/15 bg-black/40 px-3 font-mono text-sm font-semibold uppercase text-white outline-none transition focus:border-cyan-400"
-                />
-              </div>
-              <p className="text-[11px] text-slate-400">
-                HSB: {Math.round(hexToHsb(primaryHex).h)}° • S {hexToHsb(primaryHex).s}% • B{' '}
-                {hexToHsb(primaryHex).b}%
-              </p>
-            </div>
-
-            {/* Count + Harmony Mode */}
-            <div className="space-y-3">
+          <section className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            {/* Creation Mode Switcher: Áureo vs Manual */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
               <div>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    2. Cores na Paleta
-                  </label>
-                  <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs font-bold text-white">
-                    {colorCount} cores
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {[3, 4, 6, 8].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      onClick={() => handleCountChange(n)}
-                      className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
-                        colorCount === n
-                          ? 'bg-white text-slate-950'
-                          : 'border border-white/10 bg-black/30 text-slate-300 hover:bg-white/10'
-                      }`}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                  <input
-                    type="range"
-                    min={3}
-                    max={10}
-                    value={colorCount}
-                    onChange={(e) => handleCountChange(Number(e.target.value))}
-                    className="ml-1 w-20 accent-cyan-400"
-                    title="Ajuste fino de 3 a 10 cores"
-                  />
-                </div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Método de Criação
+                </span>
+                <p className="text-[11px] text-slate-400">
+                  {creationMode === 'golden'
+                    ? 'Calcula secundária e impacto automaticamente pelo Ângulo Áureo (137.5°)'
+                    : 'Escolha livremente as cores do cliente (ex: vermelho + branco) e o 10% de impacto'}
+                </p>
               </div>
-
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-slate-400">Secundária (30%):</span>
-                <div className="flex rounded-lg border border-white/10 bg-black/30 p-0.5 text-[11px]">
-                  <button
-                    type="button"
-                    onClick={() => handleModeChange('contrast')}
-                    className={`rounded-md px-2 py-1 transition ${
-                      mode === 'contrast'
-                        ? 'bg-white/15 font-medium text-white'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Contraste UI
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleModeChange('reel')}
-                    className={`rounded-md px-2 py-1 transition ${
-                      mode === 'reel'
-                        ? 'bg-white/15 font-medium text-white'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Dessaturada (Reel)
-                  </button>
-                </div>
+              <div className="flex rounded-xl border border-white/10 bg-black/40 p-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCreationMode('golden');
+                    setPalette((prev) => rebuildPalette(primaryHex, colorCount, direction, mode, prev));
+                  }}
+                  className={`rounded-lg px-3 py-1.5 font-medium transition ${
+                    creationMode === 'golden'
+                      ? 'bg-white text-slate-950'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Áureo (137.5°)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCreationMode('manual')}
+                  className={`rounded-lg px-3 py-1.5 font-medium transition ${
+                    creationMode === 'manual'
+                      ? 'bg-white text-slate-950'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Manual (Cliente)
+                </button>
               </div>
             </div>
+
+            {creationMode === 'manual' ? (
+              <div className="space-y-4">
+                {/* 3 Direct Role Pickers */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {(
+                    [
+                      { role: '60', label: '60% Principal' },
+                      { role: '30', label: '30% Secundária' },
+                      { role: '10', label: '10% Impacto' },
+                    ] as const
+                  ).map(({ role, label }) => {
+                    const currentHex = palette.find((c) => c.role === role)?.hex ?? primaryHex;
+                    return (
+                      <div key={role} className="space-y-1.5">
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                          {label}
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <label className="relative h-10 w-11 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/20">
+                            <input
+                              type="color"
+                              value={currentHex}
+                              onChange={(e) => handleManualRoleColor(role, e.target.value)}
+                              className="absolute -inset-2 h-14 w-16 cursor-pointer border-0 bg-transparent"
+                            />
+                          </label>
+                          <input
+                            type="text"
+                            defaultValue={currentHex}
+                            key={`${role}-${currentHex}`}
+                            onBlur={(e) => {
+                              const norm = normalizeHex(e.target.value);
+                              if (norm) handleManualRoleColor(role, norm);
+                              else e.target.value = currentHex;
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') (e.currentTarget as HTMLInputElement).blur();
+                            }}
+                            maxLength={7}
+                            className="h-10 w-full rounded-xl border border-white/15 bg-black/40 px-2.5 font-mono text-xs font-semibold uppercase text-white outline-none focus:border-cyan-400"
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Quick Client Helpers + Count */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleSwap6030}
+                      className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/10"
+                    >
+                      <ArrowLeftRight className="h-3.5 w-3.5 text-cyan-400" />
+                      Inverter 60% ↔ 30%
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSuggestImpact}
+                      className="flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Sugerir 10% Áureo
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[11px] text-slate-400">Cores:</span>
+                    {[3, 4, 6, 8].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => handleCountChange(n)}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                          colorCount === n
+                            ? 'bg-white text-slate-950'
+                            : 'border border-white/10 bg-black/30 text-slate-300 hover:bg-white/10'
+                        }`}
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {/* Primary Color Picker */}
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    1. Cor Principal (Base 60%)
+                  </label>
+                  <div className="flex items-center gap-2.5">
+                    <label className="relative h-11 w-14 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/20 shadow-inner">
+                      <input
+                        type="color"
+                        value={primaryHex}
+                        onChange={(e) => handlePrimaryChange(e.target.value)}
+                        className="absolute -inset-2 h-16 w-20 cursor-pointer border-0 bg-transparent"
+                      />
+                    </label>
+                    <input
+                      type="text"
+                      value={hexInput}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setHexInput(val);
+                        // Only apply live while typing when a full 6-digit hex is entered,
+                        // so 3-digit shorthand doesn't expand and block Backspace.
+                        if (/^#?[0-9a-fA-F]{6}$/.test(val.trim())) {
+                          const norm = normalizeHex(val);
+                          if (norm) {
+                            setPrimaryHex(norm);
+                            setPalette((prev) => rebuildPalette(norm, colorCount, direction, mode, prev));
+                          }
+                        }
+                      }}
+                      onBlur={() => {
+                        const norm = normalizeHex(hexInput);
+                        if (norm) {
+                          handlePrimaryChange(norm);
+                        } else {
+                          setHexInput(primaryHex);
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          (e.currentTarget as HTMLInputElement).blur();
+                        }
+                      }}
+                      maxLength={7}
+                      placeholder="#A2005D"
+                      className="h-11 w-full rounded-xl border border-white/15 bg-black/40 px-3 font-mono text-sm font-semibold uppercase text-white outline-none transition focus:border-cyan-400"
+                    />
+                  </div>
+                  <p className="text-[11px] text-slate-400">
+                    HSB: {Math.round(hexToHsb(primaryHex).h)}° • S {hexToHsb(primaryHex).s}% • B{' '}
+                    {hexToHsb(primaryHex).b}%
+                  </p>
+                </div>
+
+                {/* Count + Harmony Mode */}
+                <div className="space-y-3">
+                  <div>
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        2. Cores na Paleta
+                      </label>
+                      <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                        {colorCount} cores
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {[3, 4, 6, 8].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => handleCountChange(n)}
+                          className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
+                            colorCount === n
+                              ? 'bg-white text-slate-950'
+                              : 'border border-white/10 bg-black/30 text-slate-300 hover:bg-white/10'
+                          }`}
+                        >
+                          {n}
+                        </button>
+                      ))}
+                      <input
+                        type="range"
+                        min={3}
+                        max={10}
+                        value={colorCount}
+                        onChange={(e) => handleCountChange(Number(e.target.value))}
+                        className="ml-1 w-20 accent-cyan-400"
+                        title="Ajuste fino de 3 a 10 cores"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-slate-400">Secundária (30%):</span>
+                    <div className="flex rounded-lg border border-white/10 bg-black/30 p-0.5 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => handleModeChange('contrast')}
+                        className={`rounded-md px-2 py-1 transition ${
+                          mode === 'contrast'
+                            ? 'bg-white/15 font-medium text-white'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        Contraste UI
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleModeChange('reel')}
+                        className={`rounded-md px-2 py-1 transition ${
+                          mode === 'reel'
+                            ? 'bg-white/15 font-medium text-white'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        Dessaturada (Reel)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </section>
 
           {/* Interactive Golden Ratio Color Wheel */}
@@ -422,23 +622,39 @@ export function App() {
                           {ROLE_LABELS[color.role]}
                         </button>
 
-                        {idx > 0 && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleLock(color.id);
-                            }}
-                            title={color.locked ? 'Destravar cor' : 'Travar cor ao gerar'}
-                            className="rounded-lg bg-black/25 p-1.5 text-white backdrop-blur-sm transition hover:bg-black/45"
+                        <div className="flex items-center gap-1">
+                          <label
+                            onClick={(e) => e.stopPropagation()}
+                            title="Editar esta cor manualmente"
+                            className="relative cursor-pointer rounded-lg bg-black/25 p-1.5 text-white backdrop-blur-sm transition hover:bg-black/45"
                           >
-                            {color.locked ? (
-                              <Lock className="h-3.5 w-3.5" />
-                            ) : (
-                              <Unlock className="h-3.5 w-3.5 opacity-75" />
-                            )}
-                          </button>
-                        )}
+                            <Pipette className="h-3.5 w-3.5 opacity-85" />
+                            <input
+                              type="color"
+                              value={color.hex}
+                              onChange={(e) => handleSwatchHexChange(color.id, e.target.value)}
+                              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                            />
+                          </label>
+
+                          {idx > 0 && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleLock(color.id);
+                              }}
+                              title={color.locked ? 'Destravar cor' : 'Travar cor ao gerar'}
+                              className="rounded-lg bg-black/25 p-1.5 text-white backdrop-blur-sm transition hover:bg-black/45"
+                            >
+                              {color.locked ? (
+                                <Lock className="h-3.5 w-3.5" />
+                              ) : (
+                                <Unlock className="h-3.5 w-3.5 opacity-75" />
+                              )}
+                            </button>
+                          )}
+                        </div>
                       </div>
 
                       <div className="flex items-end justify-between">
