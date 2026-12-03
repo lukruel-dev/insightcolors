@@ -177,7 +177,9 @@ export function App() {
             <div
               className="flex h-9 w-9 items-center justify-center rounded-xl shadow-lg"
               style={{
-                background: `linear-gradient(135deg, ${primaryHex}, ${palette[1]?.hex ?? '#00DDFF'})`,
+                background: `linear-gradient(135deg, ${primaryHex}, ${
+                  palette.find((c) => c.role === '10')?.hex ?? '#00DDFF'
+                })`,
               }}
             >
               <Palette className="h-5 w-5 text-white drop-shadow" />

@@ -200,7 +200,7 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
             <div className="flex items-center gap-2">
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: palette[1]?.hex ?? '#00DDFF' }}
+                style={{ backgroundColor: palette.find((c) => c.role === '10')?.hex ?? '#00DDFF' }}
               />
               <span>
                 <strong className="text-white">Impacto 10%:</strong> Rotação de {direction === -1 ? '-137.5°' : '+137.5°'}
@@ -209,7 +209,7 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
             <div className="flex items-center gap-2">
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: palette[2]?.hex ?? '#E587BD' }}
+                style={{ backgroundColor: palette.find((c) => c.role === '30')?.hex ?? '#E587BD' }}
               />
               <span>
                 <strong className="text-white">Secundária 30%:</strong> Estrutura / Dessaturada

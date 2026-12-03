@@ -128,8 +128,8 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
           {/* Instagram Presets Cards (Cafuné, Faísca, Raiz) */}
           {INSTAGRAM_PRESETS.filter((p) => p.id !== 'reel-aureo').map((preset) => {
             const c60 = preset.customOverrides?.[0] ?? preset.primaryHex;
-            const c30 = preset.customOverrides?.[2] ?? '#D9DCE1';
-            const c10 = preset.customOverrides?.[1] ?? '#FF5A1F';
+            const c30 = preset.customOverrides?.[1] ?? '#D9DCE1';
+            const c10 = preset.customOverrides?.[2] ?? '#FF5A1F';
             return (
               <button
                 key={preset.id}

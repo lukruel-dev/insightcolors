@@ -218,23 +218,7 @@ export function generateGoldenPalette({
     angleOffset: 0,
   });
 
-  // Slot 1: 10% Impacto Áureo (137.5° rotation)
-  const golden1Hue = ((baseHsb.h + direction * GOLDEN_ANGLE) % 360 + 360) % 360;
-  const golden1Hex = hsbToHex({
-    h: golden1Hue,
-    s: Math.max(72, baseHsb.s),
-    b: isBaseLight ? Math.min(92, Math.max(68, baseHsb.b)) : Math.max(84, baseHsb.b),
-  });
-  slots.push({
-    id: 'slot-1',
-    hex: golden1Hex,
-    name: 'Impacto Áureo (137.5°)',
-    role: '10',
-    source: 'golden',
-    angleOffset: direction * GOLDEN_ANGLE,
-  });
-
-  // Slot 2: 30% Secundária (Contraste UI ou Dessaturada fiel ao Reel)
+  // Slot 1: 30% Secundária (Contraste UI ou Dessaturada fiel ao Reel)
   const reelDesatHex = hsbToHex({
     h: baseHsb.h,
     s: Math.max(18, Math.round(baseHsb.s * 0.45)),
@@ -248,12 +232,28 @@ export function generateGoldenPalette({
   });
 
   slots.push({
-    id: 'slot-2',
+    id: 'slot-1',
     hex: mode === 'reel' ? reelDesatHex : contrastStructHex,
     name: mode === 'reel' ? 'Dessaturada (Suave)' : 'Secundária (Estrutura)',
     role: '30',
     source: mode === 'reel' ? 'desaturated' : 'structure',
     angleOffset: mode === 'reel' ? 0 : direction * 24,
+  });
+
+  // Slot 2: 10% Impacto Áureo (137.5° rotation)
+  const golden1Hue = ((baseHsb.h + direction * GOLDEN_ANGLE) % 360 + 360) % 360;
+  const golden1Hex = hsbToHex({
+    h: golden1Hue,
+    s: Math.max(72, baseHsb.s),
+    b: isBaseLight ? Math.min(92, Math.max(68, baseHsb.b)) : Math.max(84, baseHsb.b),
+  });
+  slots.push({
+    id: 'slot-2',
+    hex: golden1Hex,
+    name: 'Impacto Áureo (137.5°)',
+    role: '10',
+    source: 'golden',
+    angleOffset: direction * GOLDEN_ANGLE,
   });
 
   // Additional slots for 4, 5, 6, 7, 8, 9, 10... colors
@@ -391,7 +391,7 @@ export const INSTAGRAM_PRESETS: PalettePreset[] = [
     primaryHex: '#FBE38E',
     direction: -1,
     mode: 'contrast',
-    customOverrides: { 0: '#FBE38E', 1: '#255BFF', 2: '#3A2218' },
+    customOverrides: { 0: '#FBE38E', 1: '#3A2218', 2: '#255BFF' },
   },
   {
     id: 'faisca',
@@ -400,7 +400,7 @@ export const INSTAGRAM_PRESETS: PalettePreset[] = [
     primaryHex: '#121417',
     direction: 1,
     mode: 'contrast',
-    customOverrides: { 0: '#121417', 1: '#FF5A1F', 2: '#D9DCE1' },
+    customOverrides: { 0: '#121417', 1: '#D9DCE1', 2: '#FF5A1F' },
   },
   {
     id: 'raiz',
@@ -409,6 +409,6 @@ export const INSTAGRAM_PRESETS: PalettePreset[] = [
     primaryHex: '#06392C',
     direction: -1,
     mode: 'contrast',
-    customOverrides: { 0: '#06392C', 1: '#E6FF3A', 2: '#CDB9FF' },
+    customOverrides: { 0: '#06392C', 1: '#CDB9FF', 2: '#E6FF3A' },
   },
 ];
