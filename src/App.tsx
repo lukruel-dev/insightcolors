@@ -213,30 +213,32 @@ export function App() {
       </header>
 
       {/* Main Split Workspace */}
-      <main className="mx-auto grid max-w-[1520px] grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[0.95fr_1.05fr]">
-        {/* LEFT COLUMN: Controls, Wheel, Palette Swatches */}
-        <div className="space-y-5">
-          {/* Quick Presets */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="flex items-center gap-1 text-xs font-medium text-slate-400">
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              Exemplos:
-            </span>
-            {INSTAGRAM_PRESETS.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => handleApplyPreset(preset)}
-                className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-left transition hover:border-white/25 hover:bg-white/[0.07]"
-              >
-                <span
-                  className="h-3.5 w-3.5 rounded-full ring-1 ring-white/30"
-                  style={{ backgroundColor: preset.primaryHex }}
-                />
-                <span className="text-xs font-medium text-white">{preset.label}</span>
-              </button>
-            ))}
-          </div>
+      <main className="mx-auto max-w-[1520px] space-y-5 px-4 py-5 sm:px-6">
+        {/* Quick Presets Bar (full width so left & right columns align at the top) */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="flex items-center gap-1 text-xs font-medium text-slate-400">
+            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            Exemplos:
+          </span>
+          {INSTAGRAM_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => handleApplyPreset(preset)}
+              className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-left transition hover:border-white/25 hover:bg-white/[0.07]"
+            >
+              <span
+                className="h-3.5 w-3.5 rounded-full ring-1 ring-white/30"
+                style={{ backgroundColor: preset.primaryHex }}
+              />
+              <span className="text-xs font-medium text-white">{preset.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+          {/* LEFT COLUMN: Controls, Wheel, Palette Swatches */}
+          <div className="flex flex-col gap-5">
 
           {/* Primary Color + Count + Mode Controls */}
           <section className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:grid-cols-2">
@@ -445,9 +447,10 @@ export function App() {
         </div>
 
         {/* RIGHT COLUMN: Live 60-30-10 Preview + Vertical Palette Cards */}
-        <div className="space-y-5">
+        <div className="flex flex-col gap-5">
           <LivePreviewPanel palette={palette} />
           <VerticalPaletteCards palette={palette} onApplyPreset={handleApplyPreset} />
+        </div>
         </div>
       </main>
 
