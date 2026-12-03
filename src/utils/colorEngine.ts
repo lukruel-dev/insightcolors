@@ -284,18 +284,18 @@ export function generateGoldenPalette({
         angleOffset: mode === 'reel' ? direction * 24 : 0,
       });
     } else if (i === 5) {
-      // 6th color: 10% Segundo Passo Áureo (2 * 137.5° = 275°)
+      // 6th color: 30% Segundo Passo Áureo (2 * 137.5° = 275°) — apoia sem competir com o único 10%
       const step = 2;
       const hue = ((baseHsb.h + direction * step * GOLDEN_ANGLE) % 360 + 360) % 360;
       slots.push({
         id: `slot-${i}`,
         hex: hsbToHex({
           h: hue,
-          s: Math.max(65, Math.min(92, baseHsb.s)),
-          b: isBaseLight ? 72 : 88,
+          s: Math.max(42, Math.min(68, baseHsb.s)),
+          b: isBaseLight ? 42 : 76,
         }),
-        name: 'Acento Áureo II (275°)',
-        role: '10',
+        name: 'Apoio Áureo II (275°)',
+        role: '30',
         source: 'golden',
         angleOffset: direction * step * GOLDEN_ANGLE,
       });
@@ -330,16 +330,16 @@ export function generateGoldenPalette({
         angleOffset: direction * step * GOLDEN_ANGLE,
       });
     } else {
-      // 9th+ colors: continue golden angle sequence alternating roles
+      // 9th+ colors: continue golden angle sequence alternating only 60% and 30% (10% remains unique)
       const step = i - 4;
       const hue = ((baseHsb.h + direction * step * GOLDEN_ANGLE) % 360 + 360) % 360;
-      const role: Role603010 = i % 3 === 0 ? '60' : i % 3 === 1 ? '30' : '10';
+      const role: Role603010 = i % 2 === 0 ? '60' : '30';
       slots.push({
         id: `slot-${i}`,
         hex: hsbToHex({
           h: hue,
-          s: role === '10' ? 82 : role === '30' ? 46 : 20,
-          b: role === '10' ? 88 : isBaseLight ? 44 : 78,
+          s: role === '30' ? 46 : 20,
+          b: isBaseLight ? 44 : 78,
         }),
         name: `Harmonia Áurea #${i + 1}`,
         role,

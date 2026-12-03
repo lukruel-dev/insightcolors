@@ -136,13 +136,17 @@ export function App() {
   };
 
   const cycleRole = (id: string) => {
-    setPalette((prev) =>
-      prev.map((c) => {
-        if (c.id !== id) return c;
-        const nextIdx = (ROLE_ORDER.indexOf(c.role) + 1) % ROLE_ORDER.length;
-        return { ...c, role: ROLE_ORDER[nextIdx] };
-      })
-    );
+    setPalette((prev) => {
+      const target = prev.find((c) => c.id === id);
+      if (!target) return prev;
+      const nextRole = ROLE_ORDER[(ROLE_ORDER.indexOf(target.role) + 1) % ROLE_ORDER.length];
+      return prev.map((c) => {
+        if (c.id === id) return { ...c, role: nextRole };
+        // Keep 10% Impacto strictly unique across the entire palette
+        if (nextRole === '10' && c.role === '10') return { ...c, role: '30' };
+        return c;
+      });
+    });
   };
 
   const handleCopyHex = (id: string, hex: string) => {

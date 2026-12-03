@@ -21,7 +21,6 @@ interface TemplateCanvasProps {
   secondary30: string;
   support30: string;
   impact10: string;
-  impact10Second: string;
 }
 
 const TemplateCanvas: React.FC<TemplateCanvasProps> = ({
@@ -32,10 +31,9 @@ const TemplateCanvas: React.FC<TemplateCanvasProps> = ({
   secondary30,
   support30,
   impact10,
-  impact10Second,
 }) => {
   const impactColor = withImpact ? impact10 : secondary30;
-  const impact2Color = withImpact ? impact10Second : support30;
+  const progressAccent = withImpact ? impact10 : support30;
 
   const textOn60 = getBestTextColor(primary60, '#F8FAFC', '#111317');
   const textOnSurface = getBestTextColor(surface60, '#F8FAFC', '#111317');
@@ -147,7 +145,7 @@ const TemplateCanvas: React.FC<TemplateCanvasProps> = ({
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-black/15">
                 <div
                   className="h-full rounded-full"
-                  style={{ width: '72%', backgroundColor: impact2Color }}
+                  style={{ width: '72%', backgroundColor: progressAccent }}
                 />
               </div>
             </div>
@@ -243,7 +241,7 @@ const TemplateCanvas: React.FC<TemplateCanvasProps> = ({
               <span className="font-semibold">Fatura</span>
               <span
                 className="rounded px-2 py-0.5 text-[9px] font-bold"
-                style={{ backgroundColor: impact2Color, color: getBestTextColor(impact2Color) }}
+                style={{ backgroundColor: progressAccent, color: getBestTextColor(progressAccent) }}
               >
                 Pagar
               </span>
@@ -337,7 +335,6 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
   const secondary30 = palette.find((c) => c.role === '30')?.hex ?? '#E587BD';
   const support30 = palette.filter((c) => c.role === '30')[1]?.hex ?? secondary30;
   const impact10 = palette.find((c) => c.role === '10')?.hex ?? '#00DDFF';
-  const impact10Second = palette.filter((c) => c.role === '10')[1]?.hex ?? impact10;
 
   const contrast60vs30 = getContrastRatio(primary60, secondary30);
   const wcag6030 = getWcagLabel(contrast60vs30);
@@ -435,7 +432,6 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
           secondary30={secondary30}
           support30={support30}
           impact10={impact10}
-          impact10Second={impact10Second}
         />
         <TemplateCanvas
           template={template}
@@ -445,7 +441,6 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
           secondary30={secondary30}
           support30={support30}
           impact10={impact10}
-          impact10Second={impact10Second}
         />
       </div>
 
