@@ -279,7 +279,7 @@ export function App() {
               <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
                 InsightColors
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Roda de Cores Áurea (137.5°) + Regra 60-30-10
               </p>
             </div>
@@ -331,7 +331,7 @@ export function App() {
       <main className="mx-auto max-w-[1520px] space-y-5 px-4 py-5 sm:px-6">
         {/* Quick Presets Bar (full width so left & right columns align at the top) */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span className="flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
             <Sparkles className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
             Exemplos:
           </span>
@@ -363,7 +363,7 @@ export function App() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                   Método de Criação
                 </span>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
                   {creationMode === 'golden'
                     ? 'Calcula secundária e impacto automaticamente pelo Ângulo Áureo (137.5°)'
                     : 'Escolha livremente as cores do cliente (ex: vermelho + branco) e o 10% de impacto'}
@@ -412,7 +412,7 @@ export function App() {
                     const currentHex = palette.find((c) => c.role === role)?.hex ?? primaryHex;
                     return (
                       <div key={role} className="space-y-1.5">
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                           {label}
                         </label>
                         <div className="flex items-center gap-2">
@@ -467,7 +467,7 @@ export function App() {
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Cores:</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400">Cores:</span>
                     {[3, 4, 6, 8].map((n) => (
                       <button
                         key={n}
@@ -489,7 +489,7 @@ export function App() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* Primary Color Picker */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     1. Cor Principal (Base 60%)
                   </label>
                   <div className="flex items-center gap-2.5">
@@ -535,7 +535,7 @@ export function App() {
                       className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 font-mono text-sm font-semibold uppercase text-slate-900 outline-none transition focus:border-cyan-500 dark:border-white/15 dark:bg-black/40 dark:text-white dark:focus:border-cyan-400"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400">
                     HSB: {Math.round(hexToHsb(primaryHex).h)}° • S {hexToHsb(primaryHex).s}% • B{' '}
                     {hexToHsb(primaryHex).b}%
                   </p>
@@ -545,7 +545,7 @@ export function App() {
                 <div className="space-y-3">
                   <div>
                     <div className="mb-1.5 flex items-center justify-between">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                         2. Cores na Paleta
                       </label>
                       <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-900 dark:bg-white/10 dark:text-white">
@@ -571,7 +571,7 @@ export function App() {
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Secundária (30%):</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400">Secundária (30%):</span>
                     <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] dark:border-white/10 dark:bg-black/30">
                       <button
                         type="button"
@@ -618,7 +618,7 @@ export function App() {
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Paleta Gerada ({palette.length} cores)
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   Clique na cor para copiar o HEX ou no selo (60%/30%/10%) para alternar o papel
                 </p>
               </div>
@@ -710,7 +710,7 @@ export function App() {
                     {/* Metadata Footer */}
                     <div className="flex items-center justify-between px-3 py-2 text-[11px]">
                       <span className="truncate font-medium text-slate-700 dark:text-slate-200">{color.name}</span>
-                      <span className="shrink-0 font-mono text-slate-500 dark:text-slate-400">
+                      <span className="shrink-0 font-mono text-slate-600 dark:text-slate-400">
                         H{Math.round(hsb.h)}° S{hsb.s} B{hsb.b}
                       </span>
                     </div>

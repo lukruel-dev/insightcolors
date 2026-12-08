@@ -39,7 +39,7 @@ const HexField: React.FC<HexFieldProps> = ({ label, value, onChange }) => {
 
   return (
     <div className="space-y-1.5">
-      <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
         {label}
       </label>
       <div className="flex items-center gap-2">
@@ -114,7 +114,7 @@ const GradientTrack: React.FC<GradientTrackProps> = ({
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h3>
             {badge}
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">{subtitle}</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">{subtitle}</p>
         </div>
         <button
           type="button"
@@ -229,7 +229,7 @@ export const GradientGenerator: React.FC<GradientGeneratorProps> = ({ palette })
               Gerador de Paleta Degradê — RGB vs HSL
             </h2>
           </div>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
             Interpolação Linear{' '}
             <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-cyan-700 dark:bg-white/10 dark:text-cyan-300">
               Cor(t) = A + t × (B − A)
@@ -291,7 +291,7 @@ export const GradientGenerator: React.FC<GradientGeneratorProps> = ({ palette })
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Passos no Degradê
             </label>
             <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-900 dark:bg-white/10 dark:text-white">

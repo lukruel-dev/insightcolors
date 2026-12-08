@@ -41,11 +41,13 @@ const TemplateCanvas: React.FC<TemplateCanvasProps> = ({
   const textOnImpact = getBestTextColor(impactColor, '#F8FAFC', '#111317');
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-white/15 shadow-xl">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 shadow-xl dark:border-white/15">
       {/* Label Header */}
       <div
-        className={`flex items-center justify-between border-b border-white/10 px-3 py-2 text-[11px] font-semibold ${
-          withImpact ? 'bg-cyan-500/10 text-cyan-300' : 'bg-black/40 text-slate-400'
+        className={`flex items-center justify-between border-b border-slate-200 px-3 py-2 text-[11px] font-semibold dark:border-white/10 ${
+          withImpact
+            ? 'bg-cyan-50 text-cyan-800 dark:bg-cyan-500/10 dark:text-cyan-300'
+            : 'bg-slate-100 text-slate-700 dark:bg-black/40 dark:text-slate-300'
         }`}
       >
         <span className="flex items-center gap-1.5">
@@ -350,7 +352,7 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
             <Eye className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Preview Comparativo (60-30-10)</h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             Compare lado a lado o efeito da cor de impacto (10%)
           </p>
         </div>
@@ -415,10 +417,10 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
             title={`10% Impacto: ${impact10}`}
           />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-700 dark:text-slate-400">
           <span>60% Base ({primary60})</span>
           <span>30% Estrutura ({secondary30})</span>
-          <span className="font-medium text-cyan-600 dark:text-cyan-300">10% CTA ({impact10})</span>
+          <span className="font-semibold text-cyan-700 dark:text-cyan-300">10% CTA ({impact10})</span>
         </div>
       </div>
 
@@ -447,14 +449,14 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
       {/* WCAG Contrast Diagnostics */}
       <div className="grid grid-cols-2 gap-2.5 text-xs">
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-white/10 dark:bg-black/30">
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">Contraste 60% vs 30%</div>
+          <div className="text-[11px] font-medium text-slate-600 dark:text-slate-400">Contraste 60% vs 30%</div>
           <div className="mt-1 flex items-center justify-between">
             <span className="font-mono font-bold text-slate-900 dark:text-white">{contrast60vs30.toFixed(2)}:1</span>
             <span
               className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
                 wcag6030.pass
                   ? 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
-                  : 'bg-amber-500/15 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
+                  : 'bg-amber-500/15 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
               }`}
             >
               WCAG {wcag6030.label}
@@ -463,14 +465,14 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-white/10 dark:bg-black/30">
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">Contraste 60% vs 10%</div>
+          <div className="text-[11px] font-medium text-slate-600 dark:text-slate-400">Contraste 60% vs 10%</div>
           <div className="mt-1 flex items-center justify-between">
             <span className="font-mono font-bold text-slate-900 dark:text-white">{contrastImpact.toFixed(2)}:1</span>
             <span
               className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
                 wcagImpact.pass
                   ? 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
-                  : 'bg-amber-500/15 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
+                  : 'bg-amber-500/15 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
               }`}
             >
               WCAG {wcagImpact.label}

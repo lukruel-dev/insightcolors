@@ -38,7 +38,7 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
               Paleta em Cards Verticais
             </h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             Visualização vertical estilo Coolors e cartões 60-30-10
           </p>
         </div>
@@ -82,7 +82,7 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
 
       {/* Vertical 60-30-10 Reference Cards (like Instagram Slide 1 & 9) */}
       <div>
-        <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
           Cartões 60-30-10 (clique para aplicar)
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -118,7 +118,7 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
             </div>
             <div className="mt-1.5 px-0.5">
               <div className="truncate text-[11px] font-bold text-slate-900 dark:text-white">Atual</div>
-              <div className="truncate font-mono text-[9px] text-slate-500 dark:text-slate-400">
+              <div className="truncate font-mono text-[9px] text-slate-600 dark:text-slate-400">
                 {primary60.replace('#', '')} · {secondary30.replace('#', '')} ·{' '}
                 {impact10.replace('#', '')}
               </div>
@@ -169,7 +169,7 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
                   <div className="truncate text-[11px] font-bold text-slate-900 dark:text-white">
                     {preset.label.replace(' (60-30-10)', '')}
                   </div>
-                  <div className="truncate font-mono text-[9px] text-slate-500 dark:text-slate-400">
+                  <div className="truncate font-mono text-[9px] text-slate-600 dark:text-slate-400">
                     {c60.replace('#', '')} · {c30.replace('#', '')} · {c10.replace('#', '')}
                   </div>
                 </div>

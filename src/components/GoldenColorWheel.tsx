@@ -69,7 +69,7 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
       <div className="mb-3 flex items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Roda de Cores Áurea</h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Clique ou arraste no anel para girar a cor base</p>
+          <p className="text-xs text-slate-600 dark:text-slate-400">Clique ou arraste no anel para girar a cor base</p>
         </div>
         <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs dark:border-white/10 dark:bg-black/30">
           <button
@@ -169,10 +169,10 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
           {/* Center Formula */}
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
             <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">137.5°</span>
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Ângulo Áureo
             </span>
-            <span className="mt-0.5 text-[10px] font-mono text-slate-400 dark:text-slate-500">
+            <span className="mt-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-500">
               H {Math.round(primaryHsb.h)}°
             </span>
           </div>
@@ -181,7 +181,7 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
         {/* Formula Explanation */}
         <div className="flex-1 space-y-2.5 text-xs">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] leading-relaxed text-slate-700 dark:border-white/10 dark:bg-black/30 dark:text-slate-300">
-            <div className="text-[10px] font-sans font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="text-[10px] font-sans font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Fórmula da Proporção Áurea (φ = 1.618)
             </div>
             <div className="mt-1">360° ÷ 1.618 = 222.5°</div>
