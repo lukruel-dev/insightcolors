@@ -27,6 +27,12 @@ export interface HSB {
   b: number; // 0-100
 }
 
+export interface HSL {
+  h: number; // 0-360
+  s: number; // 0-100
+  l: number; // 0-100
+}
+
 export function normalizeHex(input: string): string | null {
   const cleaned = input.trim().replace(/^#/, '');
   if (/^[0-9a-fA-F]{3}$/.test(cleaned)) {
@@ -139,6 +145,140 @@ export function hexToHsb(hex: string): HSB {
 
 export function hsbToHex(hsb: HSB): string {
   return rgbToHex(hsbToRgb(hsb));
+}
+
+export function rgbToHsl({ r, g, b }: RGB): HSL {
+  const rN = r / 255;
+  const gN = g / 255;
+  const bN = b / 255;
+  const max = Math.max(rN, gN, bN);
+  const min = Math.min(rN, gN, bN);
+  const l = (max + min) / 2;
+  const delta = max - min;
+
+  let h = 0;
+  let s = 0;
+  if (delta !== 0) {
+    s = l > 0.5 ? delta / (2 - max - min) : delta / (max + min);
+    if (max === rN) h = 60 * (((gN - bN) / delta) % 6);
+    else if (max === gN) h = 60 * ((bN - rN) / delta + 2);
+    else h = 60 * ((rN - gN) / delta + 4);
+    if (h < 0) h += 360;
+  }
+
+  return {
+    h: Math.round(h * 10) / 10,
+    s: Math.round(s * 1000) / 10,
+    l: Math.round(l * 1000) / 10,
+  };
+}
+
+export function hslToRgb({ h, s, l }: HSL): RGB {
+  const hNorm = ((h % 360) + 360) % 360;
+  const sNorm = Math.max(0, Math.min(100, s)) / 100;
+  const lNorm = Math.max(0, Math.min(100, l)) / 100;
+
+  const c = (1 - Math.abs(2 * lNorm - 1)) * sNorm;
+  const x = c * (1 - Math.abs(((hNorm / 60) % 2) - 1));
+  const m = lNorm - c / 2;
+
+  let rP = 0;
+  let gP = 0;
+  let bP = 0;
+  if (hNorm < 60) {
+    rP = c;
+    gP = x;
+  } else if (hNorm < 120) {
+    rP = x;
+    gP = c;
+  } else if (hNorm < 180) {
+    gP = c;
+    bP = x;
+  } else if (hNorm < 240) {
+    gP = x;
+    bP = c;
+  } else if (hNorm < 300) {
+    rP = x;
+    bP = c;
+  } else {
+    rP = c;
+    bP = x;
+  }
+
+  return {
+    r: Math.round((rP + m) * 255),
+    g: Math.round((gP + m) * 255),
+    b: Math.round((bP + m) * 255),
+  };
+}
+
+export type GradientSpace = 'rgb' | 'hsl';
+
+export interface GradientStep {
+  index: number;
+  t: number;
+  hex: string;
+  rgb: RGB;
+  hsl: HSL;
+}
+
+/**
+ * Generates a linear-interpolated gradient palette: Cor(t) = A + t * (B - A)
+ * Supports RGB channel interpolation and HSL circular hue interpolation.
+ */
+export function generateGradientPalette(
+  startHex: string,
+  endHex: string,
+  steps: number,
+  space: GradientSpace
+): GradientStep[] {
+  const safeSteps = Math.max(2, Math.min(16, steps));
+  const aHex = normalizeHex(startHex) ?? '#FF0000';
+  const bHex = normalizeHex(endHex) ?? '#0000FF';
+  const rgbA = hexToRgb(aHex);
+  const rgbB = hexToRgb(bHex);
+  const hslA = rgbToHsl(rgbA);
+  const hslB = rgbToHsl(rgbB);
+
+  const result: GradientStep[] = [];
+  for (let i = 0; i < safeSteps; i++) {
+    const t = safeSteps === 1 ? 0 : i / (safeSteps - 1);
+    if (space === 'rgb') {
+      const rgb: RGB = {
+        r: Math.round(rgbA.r + t * (rgbB.r - rgbA.r)),
+        g: Math.round(rgbA.g + t * (rgbB.g - rgbA.g)),
+        b: Math.round(rgbA.b + t * (rgbB.b - rgbA.b)),
+      };
+      result.push({
+        index: i,
+        t,
+        hex: rgbToHex(rgb),
+        rgb,
+        hsl: rgbToHsl(rgb),
+      });
+    } else {
+      const hA = hslA.s < 1 ? hslB.h : hslA.h;
+      const hB = hslB.s < 1 ? hslA.h : hslB.h;
+      let dh = hB - hA;
+      if (dh > 180) dh -= 360;
+      if (dh < -180) dh += 360;
+
+      const hsl: HSL = {
+        h: Math.round((((hA + t * dh) % 360 + 360) % 360) * 10) / 10,
+        s: Math.round((hslA.s + t * (hslB.s - hslA.s)) * 10) / 10,
+        l: Math.round((hslA.l + t * (hslB.l - hslA.l)) * 10) / 10,
+      };
+      const rgb = hslToRgb(hsl);
+      result.push({
+        index: i,
+        t,
+        hex: rgbToHex(rgb),
+        rgb,
+        hsl,
+      });
+    }
+  }
+  return result;
 }
 
 /** WCAG 2.1 relative luminance (0..1) */

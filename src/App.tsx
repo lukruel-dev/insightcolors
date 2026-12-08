@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ExportModal } from './components/ExportModal';
 import { GoldenColorWheel } from './components/GoldenColorWheel';
+import { GradientGenerator } from './components/GradientGenerator';
 import { LivePreviewPanel } from './components/LivePreviewPanel';
 import { VerticalPaletteCards } from './components/VerticalPaletteCards';
 import {
@@ -695,6 +696,9 @@ export function App() {
           <VerticalPaletteCards palette={palette} onApplyPreset={handleApplyPreset} />
         </div>
         </div>
+
+        {/* FULL-WIDTH GRADIENT GENERATOR (RGB vs HSL) */}
+        <GradientGenerator palette={palette} />
       </main>
 
       {showExport && (
