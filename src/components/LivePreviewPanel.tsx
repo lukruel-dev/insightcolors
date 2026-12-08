@@ -342,28 +342,28 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
   const wcagImpact = getWcagLabel(contrastImpact);
 
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <section className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="flex items-center gap-1.5">
-            <Eye className="h-4 w-4 text-cyan-400" />
-            <h2 className="text-sm font-semibold text-white">Preview Comparativo (60-30-10)</h2>
+            <Eye className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Preview Comparativo (60-30-10)</h2>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Compare lado a lado o efeito da cor de impacto (10%)
           </p>
         </div>
 
         {/* Template Switcher */}
-        <div className="flex items-center rounded-xl border border-white/10 bg-black/40 p-1 text-xs">
+        <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs dark:border-white/10 dark:bg-black/40">
           <button
             type="button"
             onClick={() => setTemplate('website')}
             className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition ${
               template === 'website'
-                ? 'bg-white/15 font-medium text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-white font-medium text-slate-900 shadow-xs dark:bg-white/15 dark:text-white dark:shadow-none'
+                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             <Monitor className="h-3.5 w-3.5" />
@@ -374,8 +374,8 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
             onClick={() => setTemplate('dashboard')}
             className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition ${
               template === 'dashboard'
-                ? 'bg-white/15 font-medium text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-white font-medium text-slate-900 shadow-xs dark:bg-white/15 dark:text-white dark:shadow-none'
+                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             <LayoutDashboard className="h-3.5 w-3.5" />
@@ -386,8 +386,8 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
             onClick={() => setTemplate('mobile')}
             className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition ${
               template === 'mobile'
-                ? 'bg-white/15 font-medium text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-white font-medium text-slate-900 shadow-xs dark:bg-white/15 dark:text-white dark:shadow-none'
+                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             <Smartphone className="h-3.5 w-3.5" />
@@ -397,8 +397,8 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
       </div>
 
       {/* 60-30-10 Proportion Bar */}
-      <div className="space-y-2 rounded-xl border border-white/10 bg-black/30 p-3">
-        <div className="flex h-3 w-full overflow-hidden rounded-full ring-1 ring-white/10">
+      <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-black/30">
+        <div className="flex h-3 w-full overflow-hidden rounded-full ring-1 ring-slate-200 dark:ring-white/10">
           <div
             className="h-full transition-all duration-300"
             style={{ width: '60%', backgroundColor: primary60 }}
@@ -415,10 +415,10 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
             title={`10% Impacto: ${impact10}`}
           />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
           <span>60% Base ({primary60})</span>
           <span>30% Estrutura ({secondary30})</span>
-          <span className="text-cyan-300">10% CTA ({impact10})</span>
+          <span className="font-medium text-cyan-600 dark:text-cyan-300">10% CTA ({impact10})</span>
         </div>
       </div>
 
@@ -446,15 +446,15 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
 
       {/* WCAG Contrast Diagnostics */}
       <div className="grid grid-cols-2 gap-2.5 text-xs">
-        <div className="rounded-xl border border-white/10 bg-black/30 p-2.5">
-          <div className="text-[11px] text-slate-400">Contraste 60% vs 30%</div>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-white/10 dark:bg-black/30">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Contraste 60% vs 30%</div>
           <div className="mt-1 flex items-center justify-between">
-            <span className="font-mono font-bold text-white">{contrast60vs30.toFixed(2)}:1</span>
+            <span className="font-mono font-bold text-slate-900 dark:text-white">{contrast60vs30.toFixed(2)}:1</span>
             <span
               className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
                 wcag6030.pass
-                  ? 'bg-emerald-500/20 text-emerald-300'
-                  : 'bg-amber-500/20 text-amber-300'
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                  : 'bg-amber-500/15 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
               }`}
             >
               WCAG {wcag6030.label}
@@ -462,15 +462,15 @@ export const LivePreviewPanel: React.FC<LivePreviewPanelProps> = ({ palette }) =
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-black/30 p-2.5">
-          <div className="text-[11px] text-slate-400">Contraste 60% vs 10%</div>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-white/10 dark:bg-black/30">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Contraste 60% vs 10%</div>
           <div className="mt-1 flex items-center justify-between">
-            <span className="font-mono font-bold text-white">{contrastImpact.toFixed(2)}:1</span>
+            <span className="font-mono font-bold text-slate-900 dark:text-white">{contrastImpact.toFixed(2)}:1</span>
             <span
               className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
                 wcagImpact.pass
-                  ? 'bg-emerald-500/20 text-emerald-300'
-                  : 'bg-amber-500/20 text-amber-300'
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                  : 'bg-amber-500/15 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
               }`}
             >
               WCAG {wcagImpact.label}

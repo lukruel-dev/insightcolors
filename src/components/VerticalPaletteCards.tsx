@@ -29,26 +29,26 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
   };
 
   return (
-    <section className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
       <div className="flex items-center justify-between gap-2">
         <div>
           <div className="flex items-center gap-1.5">
-            <Columns3 className="h-4 w-4 text-cyan-400" />
-            <h2 className="text-sm font-semibold text-white">
+            <Columns3 className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Paleta em Cards Verticais
             </h2>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Visualização vertical estilo Coolors e cartões 60-30-10
           </p>
         </div>
-        <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-white/10 dark:text-slate-300">
           {palette.length} cores
         </span>
       </div>
 
       {/* Coolors-style Vertical Columns of Current Palette */}
-      <div className="flex h-36 w-full overflow-hidden rounded-2xl border border-white/15 shadow-lg">
+      <div className="flex h-36 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-lg dark:border-white/15">
         {palette.map((color) => {
           const textColor = getBestTextColor(color.hex, '#F8FAFC', '#111317');
           const isCopied = copiedHex === color.hex;
@@ -82,12 +82,12 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
 
       {/* Vertical 60-30-10 Reference Cards (like Instagram Slide 1 & 9) */}
       <div>
-        <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           Cartões 60-30-10 (clique para aplicar)
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {/* Current Palette Card */}
-          <div className="flex flex-col overflow-hidden rounded-xl border border-cyan-400/40 bg-white/5 p-1.5 shadow-md">
+          <div className="flex flex-col overflow-hidden rounded-xl border border-cyan-500/40 bg-slate-50 p-1.5 shadow-sm dark:border-cyan-400/40 dark:bg-white/5 dark:shadow-md">
             <div className="flex h-28 flex-col overflow-hidden rounded-lg">
               <div
                 className="flex items-start justify-between p-1.5 text-[9px] font-bold"
@@ -117,8 +117,8 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
               />
             </div>
             <div className="mt-1.5 px-0.5">
-              <div className="truncate text-[11px] font-bold text-white">Atual</div>
-              <div className="truncate font-mono text-[9px] text-slate-400">
+              <div className="truncate text-[11px] font-bold text-slate-900 dark:text-white">Atual</div>
+              <div className="truncate font-mono text-[9px] text-slate-500 dark:text-slate-400">
                 {primary60.replace('#', '')} · {secondary30.replace('#', '')} ·{' '}
                 {impact10.replace('#', '')}
               </div>
@@ -135,7 +135,7 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
                 key={preset.id}
                 type="button"
                 onClick={() => onApplyPreset(preset)}
-                className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-1.5 text-left transition hover:border-white/30 hover:bg-white/[0.08]"
+                className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-1.5 text-left transition hover:border-slate-300 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/30 dark:hover:bg-white/[0.08]"
               >
                 <div className="flex h-28 w-full flex-col overflow-hidden rounded-lg">
                   <div
@@ -166,10 +166,10 @@ export const VerticalPaletteCards: React.FC<VerticalPaletteCardsProps> = ({
                   />
                 </div>
                 <div className="mt-1.5 w-full px-0.5">
-                  <div className="truncate text-[11px] font-bold text-white">
+                  <div className="truncate text-[11px] font-bold text-slate-900 dark:text-white">
                     {preset.label.replace(' (60-30-10)', '')}
                   </div>
-                  <div className="truncate font-mono text-[9px] text-slate-400">
+                  <div className="truncate font-mono text-[9px] text-slate-500 dark:text-slate-400">
                     {c60.replace('#', '')} · {c30.replace('#', '')} · {c10.replace('#', '')}
                   </div>
                 </div>

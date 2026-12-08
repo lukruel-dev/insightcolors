@@ -6,9 +6,11 @@ import {
   Copy,
   Dices,
   Lock,
+  Moon,
   Palette,
   Pipette,
   Sparkles,
+  Sun,
   Unlock,
 } from 'lucide-react';
 import { ExportModal } from './components/ExportModal';
@@ -40,6 +42,13 @@ const ROLE_LABELS: Record<Role603010, string> = {
 const ROLE_ORDER: Role603010[] = ['60', '30', '10'];
 
 export function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('insightcolors-theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [creationMode, setCreationMode] = useState<'golden' | 'manual'>('golden');
   const [primaryHex, setPrimaryHex] = useState('#A2005D');
   const [hexInput, setHexInput] = useState('#A2005D');
@@ -237,10 +246,23 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleRandomize]);
 
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('insightcolors-theme', next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-[#0b0d12] text-slate-100">
+    <div className={theme === 'dark' ? 'dark' : ''}>
+    <div className="min-h-screen bg-[#f4f6fa] text-slate-900 transition-colors dark:bg-[#0b0d12] dark:text-slate-100">
       {/* Top Navbar */}
-      <header className="border-b border-white/10 bg-[#0e1118]/90 backdrop-blur-md">
+      <header className="border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-[#0e1118]/90">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <div
@@ -254,31 +276,49 @@ export function App() {
               <Palette className="h-5 w-5 text-white drop-shadow" />
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight text-white">
+              <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
                 InsightColors
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Roda de Cores Áurea (137.5°) + Regra 60-30-10
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] text-slate-400 md:inline-block">
-              Pressione <kbd className="font-mono font-semibold text-white">Espaço</kbd> para gerar
+            <span className="hidden rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1.5 text-[11px] text-slate-500 md:inline-block dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
+              Pressione <kbd className="font-mono font-semibold text-slate-900 dark:text-white">Espaço</kbd> para gerar
             </span>
             <button
               type="button"
-              onClick={handleRandomize}
-              className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'}
+              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
             >
-              <Dices className="h-4 w-4 text-cyan-400" />
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="h-4 w-4 text-amber-400" />
+                  <span className="hidden sm:inline">Claro</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="h-4 w-4 text-slate-700" />
+                  <span className="hidden sm:inline">Escuro</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={handleRandomize}
+              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-slate-200 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+            >
+              <Dices className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
               Gerar Cor
             </button>
             <button
               type="button"
               onClick={() => setShowExport(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-slate-200"
+              className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
             >
               <Code2 className="h-4 w-4" />
               Exportar
@@ -291,8 +331,8 @@ export function App() {
       <main className="mx-auto max-w-[1520px] space-y-5 px-4 py-5 sm:px-6">
         {/* Quick Presets Bar (full width so left & right columns align at the top) */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="flex items-center gap-1 text-xs font-medium text-slate-400">
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+          <span className="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <Sparkles className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
             Exemplos:
           </span>
           {INSTAGRAM_PRESETS.map((preset) => (
@@ -300,13 +340,13 @@ export function App() {
               key={preset.id}
               type="button"
               onClick={() => handleApplyPreset(preset)}
-              className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-left transition hover:border-white/25 hover:bg-white/[0.07]"
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-left shadow-xs transition hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/25 dark:hover:bg-white/[0.07]"
             >
               <span
-                className="h-3.5 w-3.5 rounded-full ring-1 ring-white/30"
+                className="h-3.5 w-3.5 rounded-full ring-1 ring-slate-300 dark:ring-white/30"
                 style={{ backgroundColor: preset.primaryHex }}
               />
-              <span className="text-xs font-medium text-white">{preset.label}</span>
+              <span className="text-xs font-medium text-slate-900 dark:text-white">{preset.label}</span>
             </button>
           ))}
         </div>
@@ -316,20 +356,20 @@ export function App() {
           <div className="flex flex-col gap-5">
 
           {/* Primary Color + Count + Mode Controls */}
-          <section className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+          <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
             {/* Creation Mode Switcher: Áureo vs Manual */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-white/10">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                   Método de Criação
                 </span>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   {creationMode === 'golden'
                     ? 'Calcula secundária e impacto automaticamente pelo Ângulo Áureo (137.5°)'
                     : 'Escolha livremente as cores do cliente (ex: vermelho + branco) e o 10% de impacto'}
                 </p>
               </div>
-              <div className="flex rounded-xl border border-white/10 bg-black/40 p-1 text-xs">
+              <div className="flex rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs dark:border-white/10 dark:bg-black/40">
                 <button
                   type="button"
                   onClick={() => {
@@ -338,8 +378,8 @@ export function App() {
                   }}
                   className={`rounded-lg px-3 py-1.5 font-medium transition ${
                     creationMode === 'golden'
-                      ? 'bg-white text-slate-950'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
+                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   Áureo (137.5°)
@@ -349,8 +389,8 @@ export function App() {
                   onClick={() => setCreationMode('manual')}
                   className={`rounded-lg px-3 py-1.5 font-medium transition ${
                     creationMode === 'manual'
-                      ? 'bg-white text-slate-950'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
+                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   Manual (Cliente)
@@ -372,11 +412,11 @@ export function App() {
                     const currentHex = palette.find((c) => c.role === role)?.hex ?? primaryHex;
                     return (
                       <div key={role} className="space-y-1.5">
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           {label}
                         </label>
                         <div className="flex items-center gap-2">
-                          <label className="relative h-10 w-11 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/20">
+                          <label className="relative h-10 w-11 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-slate-300 dark:border-white/20">
                             <input
                               type="color"
                               value={currentHex}
@@ -397,7 +437,7 @@ export function App() {
                               if (e.key === 'Enter') (e.currentTarget as HTMLInputElement).blur();
                             }}
                             maxLength={7}
-                            className="h-10 w-full rounded-xl border border-white/15 bg-black/40 px-2.5 font-mono text-xs font-semibold uppercase text-white outline-none focus:border-cyan-400"
+                            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 font-mono text-xs font-semibold uppercase text-slate-900 outline-none focus:border-cyan-500 dark:border-white/15 dark:bg-black/40 dark:text-white dark:focus:border-cyan-400"
                           />
                         </div>
                       </div>
@@ -411,15 +451,15 @@ export function App() {
                     <button
                       type="button"
                       onClick={handleSwap6030}
-                      className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/10"
+                      className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-800 transition hover:bg-slate-200 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
                     >
-                      <ArrowLeftRight className="h-3.5 w-3.5 text-cyan-400" />
+                      <ArrowLeftRight className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
                       Inverter 60% ↔ 30%
                     </button>
                     <button
                       type="button"
                       onClick={handleSuggestImpact}
-                      className="flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 transition hover:bg-cyan-500/20"
+                      className="flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-700 transition hover:bg-cyan-500/20 dark:border-cyan-400/30 dark:text-cyan-300"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
                       Sugerir 10% Áureo
@@ -427,7 +467,7 @@ export function App() {
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] text-slate-400">Cores:</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Cores:</span>
                     {[3, 4, 6, 8].map((n) => (
                       <button
                         key={n}
@@ -435,8 +475,8 @@ export function App() {
                         onClick={() => handleCountChange(n)}
                         className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                           colorCount === n
-                            ? 'bg-white text-slate-950'
-                            : 'border border-white/10 bg-black/30 text-slate-300 hover:bg-white/10'
+                            ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
+                            : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:border-white/10 dark:bg-black/30 dark:text-slate-300 dark:hover:bg-white/10'
                         }`}
                       >
                         {n}
@@ -449,11 +489,11 @@ export function App() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* Primary Color Picker */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     1. Cor Principal (Base 60%)
                   </label>
                   <div className="flex items-center gap-2.5">
-                    <label className="relative h-11 w-14 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/20 shadow-inner">
+                    <label className="relative h-11 w-14 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-slate-300 shadow-inner dark:border-white/20">
                       <input
                         type="color"
                         value={primaryHex}
@@ -492,10 +532,10 @@ export function App() {
                       }}
                       maxLength={7}
                       placeholder="#A2005D"
-                      className="h-11 w-full rounded-xl border border-white/15 bg-black/40 px-3 font-mono text-sm font-semibold uppercase text-white outline-none transition focus:border-cyan-400"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 font-mono text-sm font-semibold uppercase text-slate-900 outline-none transition focus:border-cyan-500 dark:border-white/15 dark:bg-black/40 dark:text-white dark:focus:border-cyan-400"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     HSB: {Math.round(hexToHsb(primaryHex).h)}° • S {hexToHsb(primaryHex).s}% • B{' '}
                     {hexToHsb(primaryHex).b}%
                   </p>
@@ -505,10 +545,10 @@ export function App() {
                 <div className="space-y-3">
                   <div>
                     <div className="mb-1.5 flex items-center justify-between">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         2. Cores na Paleta
                       </label>
-                      <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-900 dark:bg-white/10 dark:text-white">
                         {colorCount} cores
                       </span>
                     </div>
@@ -520,35 +560,26 @@ export function App() {
                           onClick={() => handleCountChange(n)}
                           className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
                             colorCount === n
-                              ? 'bg-white text-slate-950'
-                              : 'border border-white/10 bg-black/30 text-slate-300 hover:bg-white/10'
+                              ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
+                              : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200 dark:border-white/10 dark:bg-black/30 dark:text-slate-300 dark:hover:bg-white/10'
                           }`}
                         >
                           {n}
                         </button>
                       ))}
-                      <input
-                        type="range"
-                        min={3}
-                        max={10}
-                        value={colorCount}
-                        onChange={(e) => handleCountChange(Number(e.target.value))}
-                        className="ml-1 w-20 accent-cyan-400"
-                        title="Ajuste fino de 3 a 10 cores"
-                      />
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-slate-400">Secundária (30%):</span>
-                    <div className="flex rounded-lg border border-white/10 bg-black/30 p-0.5 text-[11px]">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Secundária (30%):</span>
+                    <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] dark:border-white/10 dark:bg-black/30">
                       <button
                         type="button"
                         onClick={() => handleModeChange('contrast')}
                         className={`rounded-md px-2 py-1 transition ${
                           mode === 'contrast'
-                            ? 'bg-white/15 font-medium text-white'
-                            : 'text-slate-400 hover:text-white'
+                            ? 'bg-white font-medium text-slate-900 shadow-xs dark:bg-white/15 dark:text-white dark:shadow-none'
+                            : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                         }`}
                       >
                         Contraste UI
@@ -558,8 +589,8 @@ export function App() {
                         onClick={() => handleModeChange('reel')}
                         className={`rounded-md px-2 py-1 transition ${
                           mode === 'reel'
-                            ? 'bg-white/15 font-medium text-white'
-                            : 'text-slate-400 hover:text-white'
+                            ? 'bg-white font-medium text-slate-900 shadow-xs dark:bg-white/15 dark:text-white dark:shadow-none'
+                            : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                         }`}
                       >
                         Dessaturada (Reel)
@@ -584,10 +615,10 @@ export function App() {
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Paleta Gerada ({palette.length} cores)
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Clique na cor para copiar o HEX ou no selo (60%/30%/10%) para alternar o papel
                 </p>
               </div>
@@ -602,7 +633,7 @@ export function App() {
                 return (
                   <div
                     key={color.id}
-                    className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-white/25"
+                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/25"
                   >
                     {/* Color Swatch Area */}
                     <div
@@ -678,8 +709,8 @@ export function App() {
 
                     {/* Metadata Footer */}
                     <div className="flex items-center justify-between px-3 py-2 text-[11px]">
-                      <span className="truncate font-medium text-slate-200">{color.name}</span>
-                      <span className="shrink-0 font-mono text-slate-400">
+                      <span className="truncate font-medium text-slate-700 dark:text-slate-200">{color.name}</span>
+                      <span className="shrink-0 font-mono text-slate-500 dark:text-slate-400">
                         H{Math.round(hsb.h)}° S{hsb.s} B{hsb.b}
                       </span>
                     </div>
@@ -704,6 +735,7 @@ export function App() {
       {showExport && (
         <ExportModal palette={palette} onClose={() => setShowExport(false)} />
       )}
+    </div>
     </div>
   );
 }

@@ -65,21 +65,21 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
   const arcPath = `M ${startPt.x} ${startPt.y} A ${arcRadius} ${arcRadius} 0 0 ${sweepFlag} ${endPt.x} ${endPt.y}`;
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-white">Roda de Cores Áurea</h3>
-          <p className="text-xs text-slate-400">Clique ou arraste no anel para girar a cor base</p>
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Roda de Cores Áurea</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Clique ou arraste no anel para girar a cor base</p>
         </div>
-        <div className="flex items-center rounded-lg border border-white/10 bg-black/30 p-0.5 text-xs">
+        <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs dark:border-white/10 dark:bg-black/30">
           <button
             type="button"
             onClick={() => onChangeDirection(-1)}
             title="Girar -137.5° (Anti-horário, como no Reel)"
             className={`flex items-center gap-1 rounded-md px-2 py-1 transition ${
               direction === -1
-                ? 'bg-white/15 font-medium text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-white font-medium text-slate-900 shadow-xs dark:bg-white/15 dark:text-white dark:shadow-none'
+                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -91,8 +91,8 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
             title="Girar +137.5° (Horário)"
             className={`flex items-center gap-1 rounded-md px-2 py-1 transition ${
               direction === 1
-                ? 'bg-white/15 font-medium text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-white font-medium text-slate-900 shadow-xs dark:bg-white/15 dark:text-white dark:shadow-none'
+                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             <RotateCw className="h-3.5 w-3.5" />
@@ -168,11 +168,11 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
 
           {/* Center Formula */}
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-lg font-bold tracking-tight text-white">137.5°</span>
-            <span className="text-[10px] uppercase tracking-wider text-slate-400">
+            <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">137.5°</span>
+            <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Ângulo Áureo
             </span>
-            <span className="mt-0.5 text-[10px] font-mono text-slate-500">
+            <span className="mt-0.5 text-[10px] font-mono text-slate-400 dark:text-slate-500">
               H {Math.round(primaryHsb.h)}°
             </span>
           </div>
@@ -180,21 +180,21 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
 
         {/* Formula Explanation */}
         <div className="flex-1 space-y-2.5 text-xs">
-          <div className="rounded-xl border border-white/10 bg-black/30 p-3 font-mono text-[11px] leading-relaxed text-slate-300">
-            <div className="text-[10px] font-sans font-semibold uppercase tracking-wider text-slate-400">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] leading-relaxed text-slate-700 dark:border-white/10 dark:bg-black/30 dark:text-slate-300">
+            <div className="text-[10px] font-sans font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Fórmula da Proporção Áurea (φ = 1.618)
             </div>
             <div className="mt-1">360° ÷ 1.618 = 222.5°</div>
             <div>
-              360° − 222.5° = <span className="font-bold text-cyan-400">137.5°</span>
+              360° − 222.5° = <span className="font-bold text-cyan-600 dark:text-cyan-400">137.5°</span>
             </div>
           </div>
 
-          <div className="space-y-1.5 text-slate-300">
+          <div className="space-y-1.5 text-slate-600 dark:text-slate-300">
             <div className="flex items-center gap-2">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-white ring-2 ring-white/40" />
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-slate-900 ring-2 ring-slate-900/20 dark:bg-white dark:ring-white/40" />
               <span>
-                <strong className="text-white">Base:</strong> Matiz escolhido ({Math.round(primaryHsb.h)}°)
+                <strong className="text-slate-900 dark:text-white">Base:</strong> Matiz escolhido ({Math.round(primaryHsb.h)}°)
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
                 style={{ backgroundColor: palette.find((c) => c.role === '10')?.hex ?? '#00DDFF' }}
               />
               <span>
-                <strong className="text-white">Impacto 10%:</strong> Rotação de {direction === -1 ? '-137.5°' : '+137.5°'}
+                <strong className="text-slate-900 dark:text-white">Impacto 10%:</strong> Rotação de {direction === -1 ? '-137.5°' : '+137.5°'}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -212,7 +212,7 @@ export const GoldenColorWheel: React.FC<GoldenColorWheelProps> = ({
                 style={{ backgroundColor: palette.find((c) => c.role === '30')?.hex ?? '#E587BD' }}
               />
               <span>
-                <strong className="text-white">Secundária 30%:</strong> Estrutura / Dessaturada
+                <strong className="text-slate-900 dark:text-white">Secundária 30%:</strong> Estrutura / Dessaturada
               </span>
             </div>
           </div>
