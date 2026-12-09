@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
+  BookOpen,
   Check,
   Code2,
   Copy,
@@ -16,8 +17,10 @@ import {
 import { ExportModal } from './components/ExportModal';
 import { GoldenColorWheel } from './components/GoldenColorWheel';
 import { GradientGenerator } from './components/GradientGenerator';
+import { LibraryDrawer } from './components/LibraryDrawer';
 import { LivePreviewPanel } from './components/LivePreviewPanel';
 import { VerticalPaletteCards } from './components/VerticalPaletteCards';
+import { type LibraryPalette, PALETTE_LIBRARY } from './data/paletteLibrary';
 import {
   type HarmonyMode,
   INSTAGRAM_PRESETS,
@@ -65,6 +68,7 @@ export function App() {
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showExport, setShowExport] = useState(false);
+  const [showLibrary, setShowLibrary] = useState(false);
 
   const rebuildPalette = useCallback(
     (
@@ -207,6 +211,34 @@ export function App() {
     );
   };
 
+  const handleSelectLibraryPalette = (item: LibraryPalette) => {
+    const baseHex = item.colors[item.anchorIndex] ?? item.colors[0];
+    const oppositeHex =
+      item.anchorIndex <= 1
+        ? item.colors[item.colors.length - 1]
+        : item.colors[0];
+    const impactHex = suggestGoldenImpact(baseHex, oppositeHex, direction);
+    const remaining = item.colors.filter(
+      (c) => c !== baseHex && c !== oppositeHex
+    );
+
+    const overrides: Partial<Record<number, string>> = {
+      0: baseHex,
+      1: oppositeHex,
+      2: impactHex,
+    };
+    remaining.forEach((hex, i) => {
+      overrides[i + 3] = hex;
+    });
+
+    setCreationMode('golden');
+    setPrimaryHex(baseHex);
+    setHexInput(baseHex);
+    setPalette(
+      rebuildPalette(baseHex, colorCount, direction, mode, undefined, overrides)
+    );
+  };
+
   const toggleLock = (id: string) => {
     setPalette((prev) =>
       prev.map((c) => (c.id === id ? { ...c, locked: !c.locked } : c))
@@ -289,6 +321,14 @@ export function App() {
             <span className="hidden rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1.5 text-[11px] text-slate-500 md:inline-block dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
               Pressione <kbd className="font-mono font-semibold text-slate-900 dark:text-white">Espaço</kbd> para gerar
             </span>
+            <button
+              type="button"
+              onClick={() => setShowLibrary(true)}
+              className="flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:border-cyan-400/30 dark:text-cyan-300"
+            >
+              <BookOpen className="h-4 w-4" />
+              Biblioteca ({PALETTE_LIBRARY.length})
+            </button>
             <button
               type="button"
               onClick={toggleTheme}
@@ -735,6 +775,11 @@ export function App() {
       {showExport && (
         <ExportModal palette={palette} onClose={() => setShowExport(false)} />
       )}
+      <LibraryDrawer
+        open={showLibrary}
+        onClose={() => setShowLibrary(false)}
+        onSelectPalette={handleSelectLibraryPalette}
+      />
     </div>
     </div>
   );
