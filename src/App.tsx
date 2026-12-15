@@ -14,6 +14,7 @@ import {
   Sun,
   Unlock,
 } from 'lucide-react';
+import { ExamplesMenu } from './components/ExamplesMenu';
 import { ExportModal } from './components/ExportModal';
 import { GoldenColorWheel } from './components/GoldenColorWheel';
 import { GradientGenerator } from './components/GradientGenerator';
@@ -27,7 +28,6 @@ import {
 } from './data/paletteLibrary';
 import {
   type HarmonyMode,
-  INSTAGRAM_PRESETS,
   type PaletteColor,
   type PalettePreset,
   type Role603010,
@@ -74,6 +74,7 @@ export function App() {
   const [showExport, setShowExport] = useState(false);
   const [showLibrary, setShowLibrary] = useState(false);
   const [libraryCategory, setLibraryCategory] = useState<PaletteCategory>('Todas');
+  const [activePresetId, setActivePresetId] = useState<string | null>('reel-aureo');
 
   const rebuildPalette = useCallback(
     (
@@ -105,6 +106,7 @@ export function App() {
     (newHex: string) => {
       const norm = normalizeHex(newHex);
       if (!norm) return;
+      setActivePresetId(null);
       setPrimaryHex(norm);
       setHexInput(norm);
       if (creationMode === 'manual') {
@@ -193,12 +195,14 @@ export function App() {
 
   const handleRandomize = useCallback(() => {
     const rand = generateRandomPrimaryHex();
+    setActivePresetId(null);
     setPrimaryHex(rand);
     setHexInput(rand);
     setPalette((prev) => rebuildPalette(rand, colorCount, direction, mode, prev));
   }, [colorCount, direction, mode, rebuildPalette]);
 
   const handleApplyPreset = (preset: PalettePreset) => {
+    setActivePresetId(preset.id);
     setCreationMode('golden');
     setPrimaryHex(preset.primaryHex);
     setHexInput(preset.primaryHex);
@@ -217,6 +221,7 @@ export function App() {
   };
 
   const handleSelectLibraryPalette = (item: LibraryPalette) => {
+    setActivePresetId(null);
     if (item.is603010 && item.colors.length >= 3) {
       const [c60, c30, c10] = item.colors;
       setCreationMode('golden');
@@ -392,37 +397,11 @@ export function App() {
 
       {/* Main Split Workspace */}
       <main className="mx-auto max-w-[1520px] space-y-5 px-4 py-5 sm:px-6">
-        {/* Quick Presets Bar (only 4 featured shortcuts + link to full Library) */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
-            <Sparkles className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
-            Destaques:
-          </span>
-          {INSTAGRAM_PRESETS.slice(0, 4).map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => handleApplyPreset(preset)}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-left shadow-xs transition hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/25 dark:hover:bg-white/[0.07]"
-            >
-              <span
-                className="h-3.5 w-3.5 rounded-full ring-1 ring-slate-300 dark:ring-white/30"
-                style={{ backgroundColor: preset.primaryHex }}
-              />
-              <span className="text-xs font-medium text-slate-900 dark:text-white">{preset.label}</span>
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setLibraryCategory('Exemplos 60-30-10');
-              setShowLibrary(true);
-            }}
-            className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:border-cyan-400/30 dark:text-cyan-300"
-          >
-            Ver todos os exemplos 60-30-10 →
-          </button>
-        </div>
+        {/* Examples Dropdown + Up/Down Stepper */}
+        <ExamplesMenu
+          activePresetId={activePresetId}
+          onSelectPreset={handleApplyPreset}
+        />
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.95fr_1.05fr]">
           {/* LEFT COLUMN: Controls, Wheel, Palette Swatches */}
