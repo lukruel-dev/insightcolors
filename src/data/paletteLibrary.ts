@@ -88,6 +88,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-esquadro',
+    name: 'Esquadro',
+    category: 'Exemplos 60-30-10',
+    colors: ['#172D4D', '#F4F1EA', '#B58A45'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-recife',
+    name: 'Recife',
+    category: 'Exemplos 60-30-10',
+    colors: ['#CFEBE1', '#002941', '#FD6E6E'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-farejo',
+    name: 'Farejo',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F5EBD9', '#3F5228', '#D8492E'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',
