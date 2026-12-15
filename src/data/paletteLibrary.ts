@@ -112,6 +112,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-atlas',
+    name: 'Atlas (Banco)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F4F6FA', '#082D5B', '#0FA3A3'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-lastro',
+    name: 'Lastro (Patrimônio)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#0D1B2A', '#7D8794', '#CBA35C'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-rumo',
+    name: 'Rumo (Corretora)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F5F8F5', '#0E4D3A', '#2FBF71'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',
