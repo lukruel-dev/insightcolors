@@ -20,7 +20,11 @@ import { GradientGenerator } from './components/GradientGenerator';
 import { LibraryDrawer } from './components/LibraryDrawer';
 import { LivePreviewPanel } from './components/LivePreviewPanel';
 import { VerticalPaletteCards } from './components/VerticalPaletteCards';
-import { type LibraryPalette, PALETTE_LIBRARY } from './data/paletteLibrary';
+import {
+  type LibraryPalette,
+  PALETTE_LIBRARY,
+  type PaletteCategory,
+} from './data/paletteLibrary';
 import {
   type HarmonyMode,
   INSTAGRAM_PRESETS,
@@ -69,6 +73,7 @@ export function App() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showExport, setShowExport] = useState(false);
   const [showLibrary, setShowLibrary] = useState(false);
+  const [libraryCategory, setLibraryCategory] = useState<PaletteCategory>('Todas');
 
   const rebuildPalette = useCallback(
     (
@@ -338,7 +343,10 @@ export function App() {
             </span>
             <button
               type="button"
-              onClick={() => setShowLibrary(true)}
+              onClick={() => {
+                setLibraryCategory('Todas');
+                setShowLibrary(true);
+              }}
               className="flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:border-cyan-400/30 dark:text-cyan-300"
             >
               <BookOpen className="h-4 w-4" />
@@ -384,13 +392,13 @@ export function App() {
 
       {/* Main Split Workspace */}
       <main className="mx-auto max-w-[1520px] space-y-5 px-4 py-5 sm:px-6">
-        {/* Quick Presets Bar (full width so left & right columns align at the top) */}
+        {/* Quick Presets Bar (only 4 featured shortcuts + link to full Library) */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
             <Sparkles className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
-            Exemplos:
+            Destaques:
           </span>
-          {INSTAGRAM_PRESETS.map((preset) => (
+          {INSTAGRAM_PRESETS.slice(0, 4).map((preset) => (
             <button
               key={preset.id}
               type="button"
@@ -404,6 +412,16 @@ export function App() {
               <span className="text-xs font-medium text-slate-900 dark:text-white">{preset.label}</span>
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setLibraryCategory('Exemplos 60-30-10');
+              setShowLibrary(true);
+            }}
+            className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:border-cyan-400/30 dark:text-cyan-300"
+          >
+            Ver todos os exemplos 60-30-10 →
+          </button>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.95fr_1.05fr]">
@@ -792,6 +810,8 @@ export function App() {
       )}
       <LibraryDrawer
         open={showLibrary}
+        category={libraryCategory}
+        onChangeCategory={setLibraryCategory}
         onClose={() => setShowLibrary(false)}
         onSelectPalette={handleSelectLibraryPalette}
       />

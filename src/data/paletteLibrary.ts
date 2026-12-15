@@ -136,6 +136,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-volta',
+    name: 'Volta (Kart)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#1E2226', '#E9ECEF', '#14D9C4'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-giro',
+    name: 'Giro (Dança)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F4F2EE', '#4A2545', '#00875A'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-lente',
+    name: 'Lente (Fotografia)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#EFE9E1', '#1D2B4F', '#CC1E7E'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',

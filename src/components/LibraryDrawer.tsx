@@ -9,17 +9,20 @@ import {
 
 interface LibraryDrawerProps {
   open: boolean;
+  category: PaletteCategory;
+  onChangeCategory: (cat: PaletteCategory) => void;
   onClose: () => void;
   onSelectPalette: (item: LibraryPalette) => void;
 }
 
 export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
   open,
+  category,
+  onChangeCategory,
   onClose,
   onSelectPalette,
 }) => {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<PaletteCategory>('Todas');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -88,7 +91,7 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
               <button
                 key={cat}
                 type="button"
-                onClick={() => setCategory(cat)}
+                onClick={() => onChangeCategory(cat)}
                 className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
                   category === cat
                     ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
