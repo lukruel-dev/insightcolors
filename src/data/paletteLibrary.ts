@@ -1,5 +1,6 @@
 export type PaletteCategory =
   | 'Todas'
+  | 'Exemplos 60-30-10'
   | 'Azuis & Cianos'
   | 'Verdes'
   | 'Vermelhos & Rosas'
@@ -14,10 +15,13 @@ export interface LibraryPalette {
   colors: string[];
   /** Index of the best anchor color for 60% / 10% Golden Ratio generation */
   anchorIndex: number;
+  /** When true, colors[0]=60%, colors[1]=30%, colors[2]=10% are applied verbatim */
+  is603010?: boolean;
 }
 
 export const LIBRARY_CATEGORIES: PaletteCategory[] = [
   'Todas',
+  'Exemplos 60-30-10',
   'Azuis & Cianos',
   'Verdes',
   'Vermelhos & Rosas',
@@ -27,6 +31,63 @@ export const LIBRARY_CATEGORIES: PaletteCategory[] = [
 ];
 
 export const PALETTE_LIBRARY: LibraryPalette[] = [
+  // Exemplos 60-30-10 (do topo do dashboard)
+  {
+    id: 'ex-reel-aureo',
+    name: 'Reel Áureo (137.5°)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#A2005D', '#E587BD', '#00DDFF'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-cafune',
+    name: 'Cafuné',
+    category: 'Exemplos 60-30-10',
+    colors: ['#FBE38E', '#3A2218', '#255BFF'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-faisca',
+    name: 'Faísca',
+    category: 'Exemplos 60-30-10',
+    colors: ['#121417', '#D9DCE1', '#FF5A1F'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-raiz',
+    name: 'Raiz',
+    category: 'Exemplos 60-30-10',
+    colors: ['#06392C', '#CDB9FF', '#E6FF3A'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-sessao',
+    name: 'Sessão',
+    category: 'Exemplos 60-30-10',
+    colors: ['#18151D', '#D8D5DE', '#FFB21E'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-mare',
+    name: 'Maré',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F2F4F1', '#0B4A45', '#D92D24'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-trama',
+    name: 'Trama',
+    category: 'Exemplos 60-30-10',
+    colors: ['#E6E4E1', '#2E3440', '#2A55EB'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',

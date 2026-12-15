@@ -212,6 +212,21 @@ export function App() {
   };
 
   const handleSelectLibraryPalette = (item: LibraryPalette) => {
+    if (item.is603010 && item.colors.length >= 3) {
+      const [c60, c30, c10] = item.colors;
+      setCreationMode('golden');
+      setPrimaryHex(c60);
+      setHexInput(c60);
+      setPalette(
+        rebuildPalette(c60, colorCount, direction, mode, undefined, {
+          0: c60,
+          1: c30,
+          2: c10,
+        })
+      );
+      return;
+    }
+
     const baseHex = item.colors[item.anchorIndex] ?? item.colors[0];
     const oppositeHex =
       item.anchorIndex <= 1
