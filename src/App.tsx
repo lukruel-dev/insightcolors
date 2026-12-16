@@ -59,13 +59,13 @@ export function App() {
   const [creationMode, setCreationMode] = useState<'golden' | 'manual'>('golden');
   const [primaryHex, setPrimaryHex] = useState('#A2005D');
   const [hexInput, setHexInput] = useState('#A2005D');
-  const [colorCount, setColorCount] = useState(6);
+  const [colorCount, setColorCount] = useState(3);
   const [direction, setDirection] = useState<WheelDirection>(-1);
   const [mode, setMode] = useState<HarmonyMode>('contrast');
   const [palette, setPalette] = useState<PaletteColor[]>(() =>
     generateGoldenPalette({
       primaryHex: '#A2005D',
-      count: 6,
+      count: 3,
       direction: -1,
       mode: 'contrast',
     })

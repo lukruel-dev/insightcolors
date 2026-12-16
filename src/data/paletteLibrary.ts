@@ -184,6 +184,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-stride',
+    name: 'Stride (Running Club)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#C15534', '#F2EBDC', '#B6FF2E'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-vault',
+    name: 'Vault (Fintech Card)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#060B20', '#DCEBFF', '#FF5C7A'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-sundae',
+    name: 'Sundae (Ice Cream)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F35696', '#B81228', '#FFF04D'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',
