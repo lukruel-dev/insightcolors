@@ -160,6 +160,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-nordlys',
+    name: 'Nordlys (Cabins)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#0B1426', '#EEF2F6', '#3DF5A6'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-volt',
+    name: 'Volt (Electric Car)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#17181B', '#ECE8E1', '#FF5A1F'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-haven',
+    name: 'Haven (Cliff Spa)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#2A1E38', '#E6E1F2', '#FF7A59'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',
