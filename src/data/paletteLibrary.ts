@@ -256,6 +256,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-fala',
+    name: 'Fala (Idiomas)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F3EEE6', '#3A1E3F', '#FF6420'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-passo',
+    name: 'Passo (Sneakers)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#181E17', '#D8C8A6', '#FF2D8F'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-onda',
+    name: 'Onda (Música)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#EFE7DB', '#3B251D', '#1FD15A'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',
