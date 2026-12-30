@@ -208,6 +208,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-zenite',
+    name: 'Zênite (Observatório)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#12141C', '#C9CED6', '#FF6B4A'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-ringue',
+    name: 'Ringue (Boxe)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#E7E6E4', '#1B3A6B', '#F5C518'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-sulco',
+    name: 'Sulco (Vinil)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F2EFEA', '#4A3326', '#3D5AFE'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',
