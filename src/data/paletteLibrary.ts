@@ -232,6 +232,30 @@ export const PALETTE_LIBRARY: LibraryPalette[] = [
     anchorIndex: 0,
     is603010: true,
   },
+  {
+    id: 'ex-prumo',
+    name: 'Prumo (Investimentos)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#0F1A2B', '#E4E9F0', '#2FBF7A'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-sinapse',
+    name: 'Sinapse (Assistente IA)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#181822', '#ECEAF4', '#9A85F0'],
+    anchorIndex: 0,
+    is603010: true,
+  },
+  {
+    id: 'ex-alvenaria',
+    name: 'Alvenaria (Arquitetura)',
+    category: 'Exemplos 60-30-10',
+    colors: ['#F7F4EF', '#282D33', '#B45028'],
+    anchorIndex: 0,
+    is603010: true,
+  },
   // Azuis & Cianos
   {
     id: 'arctic-ice',
